@@ -893,4 +893,397 @@ Arrow this.crew: Spot boys
 **Interview tip:** If an interviewer asks how to make a nested regular function access the outer method's `this`, you can use an arrow function, `bind()`, or `const self = this`.
 
 
-ain't no way dwag this is sgiiiiiiiiit
+
+# JavaScript: call(), apply() & bind()
+
+## Basic Concept
+
+`call()`, `apply()`, and `bind()` are used to control the value of `this` inside a function.
+
+Think of a chef working in different kitchens.
+
+- `call()` and `apply()` → Basic chef (kitchen) → Immediately invokes the function.
+    
+- `bind()` → Creates a new chef (function) with a kitchen already assigned → Invokes it later.
+    
+
+## 1. call()
+
+`call()` invokes a function immediately with a specific `this` value.
+
+It accepts arguments individually, separated by commas.
+
+```js
+function cookDish(ingredient, style) {
+  console.log(arguments);
+  return `${this.name} prepares ${ingredient} in ${style} style!`;
+}
+
+const shrmaKitchen = { name: "Sharma jis Kitchen" };
+const GuptaKitchen = { name: "Gupta jis Kitchen" };
+```
+
+Normally, we cannot pass the kitchen object as an argument and expect it to become `this`.
+
+```js
+console.log(cookDish(shrmaKitchen, "paav bhaji", "laturkar"));
+```
+
+Output:
+
+```js
+[Arguments] { '0': { name: 'Sharma jis Kitchen' }, '1': 'paav bhaji', '2': 'laturkar' }
+
+undefined prepares [object Object] in paav bhaji style!
+```
+
+Why?
+
+Because the kitchen object was passed as a normal argument. It wasn't assigned to `this`.
+
+**Using call():**
+
+```js
+console.log(
+  cookDish.call(shrmaKitchen, "paav bhaji", "laturkar")
+);
+```
+
+Output:
+
+```js
+[Arguments] { '0': 'paav bhaji', '1': 'laturkar' }
+
+Sharma jis Kitchen prepares paav bhaji in laturkar style!
+```
+
+Here:
+
+- First argument → `this` value (kitchen).
+    
+- Remaining arguments → Actual function parameters.
+    
+
+## 2. apply()
+
+`apply()` also invokes a function immediately with a specific `this` value.
+
+The only difference is that it accepts the function arguments as a single array-like collection.
+
+```js
+const guptaOrder = ["Chole kulche", "Punjabi Dhaba"];
+
+console.log(cookDish.apply(GuptaKitchen, guptaOrder));
+```
+
+Output:
+
+```js
+[Arguments] { '0': 'Chole kulche', '1': 'Punjabi Dhaba' }
+
+Gupta jis Kitchen prepares Chole kulche in Punjabi Dhaba style!
+```
+
+Here:
+
+- First argument → `this` value.
+    
+- Second argument → Array containing the remaining arguments.
+    
+
+The function automatically receives the array elements as individual parameters.
+
+**Use apply() when you already have arguments stored in an array-like collection.**
+
+### Another example of apply()
+
+```js
+const bills = [100, 30, 45, 29, 34];
+
+console.log(Math.max.apply(null, bills));
+```
+
+Output:
+
+```
+100
+```
+
+Modern alternative using the spread operator:
+
+```
+console.log(Math.max(...bills));
+```
+
+Both achieve the same result here.
+
+## 3. bind()
+
+Unlike `call()` and `apply()`, `bind()` does not invoke the function immediately.
+
+Instead, it returns a NEW function with a predefined `this` value.
+
+Think of it like assigning a permanent kitchen to a chef. The chef can now work whenever you call that new function.
+
+```js
+function reportDelivery(location, status) {
+  return `${this.name} at ${location}: ${status}`;
+}
+
+const deliveryBoy = { name: "Ranveer" };
+```
+
+### Using call()
+
+```js
+console.log(
+  reportDelivery.call(deliveryBoy, "Lyari", "Ordered")
+);
+```
+
+Output:
+
+```
+Ranveer at Lyari: Ordered
+```
+
+### Using apply()
+
+```js
+console.log(
+  reportDelivery.apply(deliveryBoy, ["Marse", "Pick up"])
+);
+```
+
+Output:
+
+```
+Ranveer at Marse: Pick up
+```
+
+### Using bind()
+
+```js
+const bindReport = reportDelivery.bind(
+  deliveryBoy,
+  "Haridwar",
+  "Ordered"
+);
+
+console.log(bindReport());
+```
+
+Output:
+
+```
+Ranveer at Haridwar: Ordered
+```
+
+What happened?
+
+1. `bind()` created a new function.
+    
+2. It permanently associated that function with `deliveryBoy` as its `this` value.
+    
+3. It also stored the provided arguments.
+    
+4. We invoked the new function later using `bindReport()`.
+    
+
+**We can also partially apply arguments.**
+
+```
+const bindReport2 = reportDelivery.bind(deliveryBoy);
+
+console.log(bindReport2("Haridwar", "Ordered"));
+```
+
+Here, only `this` is predefined. We pass the remaining arguments when invoking the new function.
+
+## Important Points
+
+1. `call()` → Immediately invokes the function. Arguments are passed individually.
+    
+2. `apply()` → Immediately invokes the function. Arguments are passed as an array or array-like object.
+    
+3. `bind()` → Returns a new function with a predefined `this` value. It can also store arguments.
+    
+4. `call()` and `apply()` return whatever the original function returns.
+    
+5. `bind()` returns a new function, not the result of executing the original function.
+    
+
+## Interview Quick View
+
+|Method|Invokes immediately?|Arguments|
+|---|---|---|
+|call()|Yes|Individually|
+|apply()|Yes|Array / array-like|
+|bind()|No|Individually|
+
+## When to Use What?
+
+- **call():** When you want to invoke a function immediately with a specific `this` and individual arguments.
+    
+- **apply():** When you already have arguments in an array-like collection.
+    
+- **bind():** When you want to create a reusable function with a predefined `this` value.
+
+
+# Constructor Functions, `new`, `this` & Prototype
+
+```js
+function TataCar(chassisNumber, modelName) {
+  // {}
+  this.chassisNumber = chassisNumber;
+  this.modelName = modelName;
+  this.fuelLevel = 100;
+}
+
+TataCar.prototype.status = function () {
+  return `Tata ${this.modelName} #${this.chassisNumber} | Fuel: ${this.fuelLevel}`;
+};
+
+const car1 = new TataCar("MH-101", "Nexon");
+const car2 = new TataCar("DL-202", "Harrier");
+
+console.log(car1.modelName);
+console.log(car2.modelName);
+console.log(car1.status());
+console.log(car2.status());
+
+console.log(car1.status === car2.status); // true
+```
+
+## How does `new` work?
+
+JavaScript performs four operations when we use the `new` keyword.
+
+```js
+const car1 = new TataCar("MH-101", "Nexon");
+```
+
+**Step 1: Creates a brand-new empty object.**
+
+```js
+// {}
+```
+
+**Step 2: Links the new object's internal prototype to** `**TataCar.prototype**`**.**
+
+Every constructor function has a `.prototype` property (unless it's a non-constructable function).
+
+We LINK both of them together.
+
+```js
+Object.getPrototypeOf(car1) === TataCar.prototype; // true
+```
+
+**Step 3: Binds** `**this**` **to the newly created object and executes the constructor.**
+
+```
+this.chassisNumber = chassisNumber;
+this.modelName = modelName;
+this.fuelLevel = 100;
+```
+
+Now `this` refers to the newly created object.
+
+**Step 4: Automatically returns the newly created object.**
+
+```js
+return this;
+```
+
+This is implicit. We don't need to write it ourselves.
+
+**Important:** If the constructor explicitly returns an object (including another function), that object is returned instead. Returning a primitive value does not override the newly created object.
+
+## How does Prototype access `this`?
+
+```js
+TataCar.prototype.status = function () {
+  return `Tata ${this.modelName} #${this.chassisNumber} | Fuel: ${this.fuelLevel}`;
+};
+```
+
+Think of `TataCar.prototype` as a shared service department for all Tata cars.
+
+Every car has access to this department through its prototype link.
+
+But how does the method know which car is calling it?
+
+**Whoever calls the method becomes the** `**this**` **reference.**
+
+```js
+car1.status(); // this = car1
+car2.status(); // this = car2
+```
+
+Internally, these calls behave approximately like:
+
+```js
+TataCar.prototype.status.call(car1);
+TataCar.prototype.status.call(car2);
+```
+
+The method is shared, but `this` is determined by the calling object.
+
+---
+
+# Factory Functions
+
+A factory function is simply a function that creates and returns a new object without using the `new` keyword.
+
+```js
+function createAutoRickshaw(id, route) {
+  return {
+    id,
+    route,
+    run() {
+      return `Auto ${this.id} running on ${this.route}`;
+    },
+  };
+}
+
+const auto1 = createAutoRickshaw("UP-1", "Lucknow-Kanpur");
+const auto2 = createAutoRickshaw("UP-2", "Agra-Mathura");
+
+console.log(auto1.run());
+console.log(auto2.run());
+```
+
+## Important Points
+
+1. No `new` keyword is required.
+    
+2. No constructor-based `this` binding.
+    
+3. Simply returns a fresh object every time.
+    
+4. Easy to read and beginner-friendly.
+    
+5. Methods defined inside the returned object are created separately for each invocation.
+    
+
+## Factory vs Constructor (Interview Quick View)
+
+|Factory Function|Constructor Function|
+|---|---|
+|No `new` required|Uses `new`|
+|Explicitly returns an object|Implicitly returns the new object|
+|Methods are usually created per object|Methods can be shared through prototype|
+|No constructor-based `this` binding|Uses `this` to initialize the object|
+|More control over object creation|Prototype-based inheritance|
+
+**Memory note:** Factory functions don't automatically have a memory disadvantage. You can also use shared methods through closures or shared objects. The difference depends on how you implement them.
+
+## When to Use Factory?
+
+- When object creation logic is simple.
+    
+- When you want to avoid `new`.
+    
+- When you want more control over the returned object.
+    
+- When you want to encapsulate private variables using closures.
