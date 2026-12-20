@@ -1,0 +1,14 @@
+{
+  "textFontFamily": "Inter,JetBrainsMono Nerd Font,Rubik",
+  "cssTheme": "Obsidianite",
+  "baseFontSize": 18,
+  "baseFontSizeAction": false,
+  "showViewHeader": true,
+  "showRibbon": true,
+  "nativeMenus": false,
+  "enabledCssSnippets": [
+    "center-images",
+    "no-link-underline"
+  ],
+  "theme": "obsidian"
+}

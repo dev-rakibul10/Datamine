@@ -1,0 +1,8 @@
+a.internal-link,
+a.internal-link:hover {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}

@@ -1,0 +1,245 @@
+{
+  "main": {
+    "id": "2cac28e3e7824ad6",
+    "type": "split",
+    "children": [
+      {
+        "id": "0718e0cc734c4aa7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "300725cc2d0b6a79",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "9b7287cd7187094d",
+    "type": "split",
+    "children": [
+      {
+        "id": "002d292cb9fda21f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "612d0d6b40cc504d",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "3b7dec178511e108",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "ec863107acf00e51",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "d71f10dc43cdc861",
+    "type": "split",
+    "children": [
+      {
+        "id": "3a7092c5fd3e48c1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d2dbf66904110db8",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Backend(Not Language Specific)/Understanding HTTP for backend.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "bf58cb23aff18fec",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "React Notes.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "04c4c76b72c15cba",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "4179dcb665f15207",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "0481afef60b05c1c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "All Programming Notes/Backend(Not Language Specific)/06. REST API Design.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ],
+        "currentTab": 4
+      },
+      {
+        "id": "18da07cb8ec72b72",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d28bdab585dd992f",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "300725cc2d0b6a79",
+  "lastOpenFiles": [
+    "Untitled.canvas",
+    "2026-12-20.md",
+    "Untitled.base",
+    "All Programming Notes/Web Dev Chorot/01  Web dev Chorot Index.md",
+    "All Programming Notes/All Programming Root Index.md",
+    "All Programming Notes/BackEnd(Node.js + express )/Node JS/Modules.md",
+    "All Programming Notes/Attachments/http-status-code.png",
+    "All Programming Notes/FrontEnd/Next JS/07 Server Actions & App Optimizations.md",
+    "All Programming Notes/Web Dev Chorot",
+    "All Programming Notes/FrontEnd/Next JS/06 Core Functions and Hooks in Next js.md",
+    "All Programming Notes/FrontEnd/Next JS/Next.js installation and setup.md",
+    "Untitled 4.base",
+    "Untitled 2.base",
+    "Untitled 3.base",
+    "Untitled 1.base",
+    "All Programming Notes/FrontEnd/React JS/JSX.md",
+    "All Programming Notes/FrontEnd/Index Page( FeontEnd ).md",
+    "All Programming Notes/Backend(Not Language Specific)/01. Understanding HTTP for backend.md",
+    "All Programming Notes/Backend(Not Language Specific)/02. Routing Serialization and Deserialization.md",
+    "All Programming Notes/Backend(Not Language Specific)/0. BackEnd !Language specific.md",
+    "All Programming Notes/Backend(Not Language Specific)/08. Caching.md",
+    "All Programming Notes/Backend(Not Language Specific)/04.Validation & Transformation.md",
+    "All Programming Notes/Backend(Not Language Specific)/07. Mastering Databases with Postgresql.md",
+    "file:/home/rakibul/Downloads/06. Caching.md",
+    "All Programming Notes/Backend(Not Language Specific)/06. REST API Design.md",
+    "file:/mnt/myVault/Programming/Programming Tutorials/Chai Aur...../Udemy - Complete React and NextJS course with AI powered Projects 2026-5/01. Introduction/2. Archive/Nextjs-Course-2026-master/mini-project-1/README.md",
+    "All Programming Notes/Backend(Not Language Specific)/05. Controllers, Services, Repositories, Middlewares and Request context.md",
+    "All Programming Notes/Backend(Not Language Specific)/03. Authentication & Authorization.md",
+    "file:/home/rakibul/Elegant-grub2-themes/README.md",
+    "All Programming Notes/BackEnd(Node.js + express )/Index Page(BackEnd -Node + Express ).md",
+    "All Programming Notes/BackEnd(Node.js + express )/Node JS/Untitled.md",
+    "All Programming Notes/MS-Exel Shortcuts/Excel Shortcuts.md",
+    "All Programming Notes",
+    "http-status-code 1.png",
+    "All Programming Notes/Attachments",
+    "All Programming Notes/Backend(Not Language Specific)",
+    "All Programming Notes/MS-Exel Shortcuts",
+    "React Notes.md"
+  ]
+}
