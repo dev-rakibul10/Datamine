@@ -891,3 +891,6 @@ Arrow this.crew: Spot boys
 **Remember:** Regular functions get their own `this` based on how they're called. Arrow functions inherit `this` from their surrounding scope.
 
 **Interview tip:** If an interviewer asks how to make a nested regular function access the outer method's `this`, you can use an arrow function, `bind()`, or `const self = this`.
+
+
+ain't no way dwag this is sgiiiiiiiiit

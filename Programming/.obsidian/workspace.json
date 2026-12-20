@@ -11,10 +11,14 @@
             "id": "300725cc2d0b6a79",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "All Programming Notes/Web Dev Chorot/01  Web dev Chorot Index.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "01  Web dev Chorot Index"
             }
           }
         ]
@@ -198,22 +202,25 @@
       "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
-      "bases:Create new base": false
+      "bases:Create new base": false,
+      "obsidian-git:Open Git source control": false
     }
   },
   "active": "300725cc2d0b6a79",
   "lastOpenFiles": [
-    "Untitled.canvas",
-    "2026-12-20.md",
-    "Untitled.base",
-    "All Programming Notes/Web Dev Chorot/01  Web dev Chorot Index.md",
     "All Programming Notes/All Programming Root Index.md",
+    "All Programming Notes/Web Dev Chorot/01  Web dev Chorot Index.md",
+    "2026-12-20.md",
+    "All Programming Notes/FrontEnd/Next JS/06 Core Functions and Hooks in Next js.md",
+    "All Programming Notes/BackEnd(Node.js + express )/Node JS/this is a test.md",
+    "All Programming Notes/FrontEnd/Next JS/07 Server Actions & App Optimizations.md",
+    "All Programming Notes/FrontEnd/Next JS/Next.js installation and setup.md",
+    "Untitled",
     "All Programming Notes/BackEnd(Node.js + express )/Node JS/Modules.md",
     "All Programming Notes/Attachments/http-status-code.png",
-    "All Programming Notes/FrontEnd/Next JS/07 Server Actions & App Optimizations.md",
+    "Untitled.canvas",
+    "Untitled.base",
     "All Programming Notes/Web Dev Chorot",
-    "All Programming Notes/FrontEnd/Next JS/06 Core Functions and Hooks in Next js.md",
-    "All Programming Notes/FrontEnd/Next JS/Next.js installation and setup.md",
     "Untitled 4.base",
     "Untitled 2.base",
     "Untitled 3.base",
@@ -233,13 +240,11 @@
     "All Programming Notes/Backend(Not Language Specific)/03. Authentication & Authorization.md",
     "file:/home/rakibul/Elegant-grub2-themes/README.md",
     "All Programming Notes/BackEnd(Node.js + express )/Index Page(BackEnd -Node + Express ).md",
-    "All Programming Notes/BackEnd(Node.js + express )/Node JS/Untitled.md",
     "All Programming Notes/MS-Exel Shortcuts/Excel Shortcuts.md",
     "All Programming Notes",
     "http-status-code 1.png",
     "All Programming Notes/Attachments",
     "All Programming Notes/Backend(Not Language Specific)",
-    "All Programming Notes/MS-Exel Shortcuts",
     "React Notes.md"
   ]
 }
