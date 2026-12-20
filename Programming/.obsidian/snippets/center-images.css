@@ -1,8 +1,0 @@
-
-/* Center images in notes */
-.markdown-preview-view img,
-.markdown-rendered img {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
