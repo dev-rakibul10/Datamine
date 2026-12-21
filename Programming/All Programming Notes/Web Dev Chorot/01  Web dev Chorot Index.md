@@ -490,7 +490,7 @@ function increment() {
 
 A function created directly using the `function` keyword without assigning it to a variable.
 
-```
+```js
 function greet() {
   console.log("Hello!");
 }
@@ -513,7 +513,7 @@ greet();
 
 A function assigned to a variable.
 
-```
+```js
 const greet = function () {
   console.log("Hello!");
 };
@@ -536,7 +536,7 @@ greet();
 
 A shorter way of writing functions using the `=>` syntax.
 
-```
+```js
 const greet = () => {
   console.log("Hello!");
 };
@@ -680,7 +680,7 @@ Here, `multiplier()` is a Higher-Order Function because it returns another funct
 
 When a regular function is called through an object, `this` refers to that object.
 
-```
+```js
 const user = {
   name: "Rakib",
 
@@ -698,7 +698,7 @@ user.greet(); // Rakib
 
 A regular nested function does not inherit `this` from its parent function.
 
-```
+```js
 const user = {
   name: "Rakib",
 
@@ -725,7 +725,7 @@ user.greet();
 
 Arrow functions inherit `this` from their surrounding lexical scope.
 
-```
+```js
 const user = {
   name: "Rakib",
 
@@ -745,7 +745,7 @@ user.greet(); // Rakib
 
 A detached method is a method separated from its original object and called independently.
 
-```
+```js
 const user = {
   name: "Rakib",
 
@@ -788,7 +788,7 @@ When a method is detached, it loses its original object's `this` binding.
 
 ### Example
 
-```
+```js
 const filmSet = {
   crew: "Spot boys",
 
@@ -836,7 +836,7 @@ filmSet.prepareProps();
 
 **2. Nested regular function**
 
-```
+```js
 function arrangeChairs() {
   console.log(this.crew);
 }
@@ -854,7 +854,7 @@ arrangeChairs();
 
 **3. Nested arrow function**
 
-```
+```js
 const arrangeLights = () => {
   console.log(this.crew);
 };
@@ -1092,7 +1092,7 @@ What happened?
 
 **We can also partially apply arguments.**
 
-```
+```js
 const bindReport2 = reportDelivery.bind(deliveryBoy);
 
 console.log(bindReport2("Haridwar", "Ordered"));
@@ -1181,7 +1181,7 @@ Object.getPrototypeOf(car1) === TataCar.prototype; // true
 
 **Step 3: Binds** `**this**` **to the newly created object and executes the constructor.**
 
-```
+```js
 this.chassisNumber = chassisNumber;
 this.modelName = modelName;
 this.fuelLevel = 100;
@@ -1287,3 +1287,385 @@ console.log(auto2.run());
 - When you want more control over the returned object.
     
 - When you want to encapsulate private variables using closures.
+
+
+
+
+
+# JavaScript: Prototypal Inheritance & Prototype Chaining
+
+## 1. Object.create()
+
+`Object.create()` creates a new object and links its internal prototype (`[[Prototype]]`) to an existing object.
+
+```js
+const prithviraj = {
+  name: "Prithviraj",
+  generation: "grandfather",
+  cookTraditionalDish() {
+    return `${this.name} cooks an ancient family recipe`;
+  },
+};
+
+const raj = Object.create(prithviraj);
+
+console.log(raj); // {}
+console.log(raj.name); // Prithviraj
+```
+
+**Important:**
+
+- `Object.create(prithviraj)` does NOT copy properties.
+    
+- It creates a new empty object.
+    
+- It connects the new object's prototype to `prithviraj`.
+    
+- Raj can access Prithviraj's properties and methods through the prototype chain.
+    
+
+Think of it like a family inheritance system. Raj doesn't need to copy everything from his grandfather. He can access inherited properties and methods.
+
+## 2. Overriding Properties
+
+An object can create its own properties even if the same properties already exist in its prototype.
+
+```js
+raj.name = "raj";
+raj.generation = "father";
+
+raj.runBusiness = function () {
+  return `${this.name} runs the family business`;
+};
+
+console.log(raj.name); // raj
+console.log(raj.runBusiness()); // raj runs the family business
+```
+
+Here, Raj creates his own `name` and `generation` properties.
+
+These properties shadow the inherited properties from Prithviraj.
+
+The original Prithviraj object remains unchanged.
+
+## 3. Prototype Chaining (Multilevel Inheritance)
+
+Now let's introduce another generation.
+
+```js
+const ranbir = Object.create(raj);
+
+ranbir.name = "ranbir";
+ranbir.generation = "son";
+
+ranbir.makeFilm = function () {
+  return `${this.name} directs blockbuster movies`;
+};
+
+console.log(ranbir.makeFilm());
+console.log(ranbir.runBusiness());
+console.log(ranbir.cookTraditionalDish());
+```
+
+Output:
+
+```js
+ranbir directs blockbuster movies
+ranbir runs the family business
+ranbir cooks an ancient family recipe
+```
+
+**How does it work?**
+
+When we call:
+
+```js
+ranbir.cookTraditionalDish();
+```
+
+JavaScript searches for the method in the following order:
+
+1. `ranbir` → Not found.
+    
+2. `raj` → Not found.
+    
+3. `prithviraj` → Found!
+    
+
+JavaScript follows the prototype links until it finds the requested property or reaches `null`.
+
+This is called **Prototype Chaining**.
+
+### How does `this` work here?
+
+Even though `cookTraditionalDish()` belongs to Prithviraj, `this` refers to Ranbir.
+
+Why?
+
+Because `this` depends on the object that calls the method, not the object where the method was originally defined.
+
+```js
+ranbir.cookTraditionalDish();
+
+// Equivalent to:
+prithviraj.cookTraditionalDish.call(ranbir);
+```
+
+**Remember:** The method can be inherited, but `this` refers to the calling object.
+
+---
+
+## 4. Extending Built-in Prototypes
+
+JavaScript already provides built-in objects like:
+
+- Array
+    
+- Object
+    
+- String
+    
+- Number
+    
+- Function
+    
+
+Their instances inherit methods through their respective prototypes.
+
+We can also add our own methods to these prototypes.
+
+This is called **Prototype Augmentation**.
+
+### Example: Adding a custom method to Array.prototype
+
+```js
+Array.prototype.last = function () {
+  return this[this.length - 1];
+};
+
+const numbers = [1, 2, 3, 4, 5];
+const names = ["harsh", "Sachin", "Rahul"];
+
+console.log(numbers.last()); // 5
+console.log(names.last()); // Rahul
+```
+
+**How does it work?**
+
+Every array has an internal prototype link pointing to `Array.prototype`.
+
+```js
+Object.getPrototypeOf(numbers) === Array.prototype;
+// true
+```
+
+When we call:
+
+```
+numbers.last();
+```
+
+JavaScript searches:
+
+1. Does `numbers` have its own `last()` method? No.
+    
+2. Does `Array.prototype` have it? Yes!
+    
+3. Execute the method.
+    
+
+Inside the method:
+
+```
+this === numbers; // true
+```
+
+Therefore:
+
+```
+return this[this.length - 1];
+```
+
+returns the last element.
+
+**Important:** We added one method to `Array.prototype`, so all arrays can access it through their prototype chain.
+
+---
+
+# 5. Implementing Our Own Array Methods
+
+Interviewers commonly ask us to implement JavaScript methods like:
+
+- `map()`
+    
+- `filter()`
+    
+- `reduce()`
+    
+- `forEach()`
+    
+- `find()`
+    
+- `some()`
+    
+- `every()`
+    
+
+These exercises help us understand how higher-order functions work internally.
+
+Implementing an existing API for compatibility is commonly called writing a **Polyfill**.
+
+## Custom map()
+
+`map()` iterates over an array, performs an operation on each element and returns a NEW array.
+
+```js
+Array.prototype.myMap = function (callback) {
+  const result = [];
+
+  for (let i = 0; i < this.length; i++) {
+    result.push(callback(this[i], i, this));
+  }
+
+  return result;
+};
+
+const nums = [10, 20, 30];
+
+const doubled = nums.myMap((num) => num * 2);
+
+console.log(doubled); // [20, 40, 60]
+```
+
+**What are we passing to the callback?**
+
+1. Current element.
+    
+2. Current index.
+    
+3. Original array.
+    
+
+Here, `this` refers to the array that called `myMap()`.
+
+## Custom filter()
+
+`filter()` creates a NEW array containing only the elements that pass the given condition.
+
+```js
+Array.prototype.myFilter = function (callback) {
+  const result = [];
+
+  for (let i = 0; i < this.length; i++) {
+    if (callback(this[i], i, this)) {
+      result.push(this[i]);
+    }
+  }
+
+  return result;
+};
+
+const nums = [10, 15, 20, 25, 30];
+
+const evenNumbers = nums.myFilter((num) => num % 2 === 0);
+
+console.log(evenNumbers); // [10, 20, 30]
+```
+
+The callback returns a truthy or falsy value.
+
+- Truthy → Add the element to the new array.
+    
+- Falsy → Skip the element.
+    
+
+## Custom reduce()
+
+`reduce()` processes array elements and combines them into a single accumulated result.
+
+```js
+Array.prototype.myReduce = function (callback, initialValue) {
+  let accumulator = initialValue;
+
+  for (let i = 0; i < this.length; i++) {
+    accumulator = callback(accumulator, this[i], i, this);
+  }
+
+  return accumulator;
+};
+
+const nums = [10, 20, 30];
+
+const total = nums.myReduce((acc, curr) => acc + curr, 0);
+
+console.log(total); // 60
+```
+
+**How does it work?**
+
+1. `accumulator` stores the accumulated result.
+    
+2. `curr` represents the current element.
+    
+3. The callback performs an operation.
+    
+4. The returned value becomes the next accumulator.
+    
+5. Finally, `reduce()` returns the accumulated result.
+    
+
+_Note: These are simplified implementations for understanding the logic. Native methods also handle sparse arrays, missing initial values, invalid callbacks and other edge cases._
+
+---
+
+## 6. Important Differences
+
+|Concept|Meaning|
+|---|---|
+|Prototype chaining|Accessing inherited properties through prototype links.|
+|`Object.create()`|Creates an object with a specified prototype.|
+|Prototype augmentation|Adding methods or properties to an existing prototype.|
+|Polyfill|Implementing an API to provide missing or compatible functionality.|
+|Method overriding|Creating an own property that shadows an inherited property.|
+
+## 7. Important Warning
+
+Avoid modifying built-in prototypes in production projects.
+
+```
+Array.prototype.myMap = function () {};
+```
+
+Why?
+
+- It modifies a globally shared object.
+    
+- Other libraries might use the same property name.
+    
+- It can create unexpected conflicts.
+    
+- It can affect unrelated parts of an application.
+    
+
+For learning and interview practice, it's perfectly fine.
+
+For production, prefer standalone utility functions or your own classes and objects.
+
+---
+
+## Final Takeaways
+
+1. JavaScript uses prototype-based inheritance.
+    
+2. `Object.create()` establishes a prototype relationship without copying properties.
+    
+3. JavaScript searches the prototype chain when a property is not found on the current object.
+    
+4. `this` depends on how a method is called, even when that method is inherited.
+    
+5. We can extend built-in prototypes, but should avoid doing so in production.
+    
+6. Implementing `map`, `filter` and `reduce` helps us understand callbacks, higher-order functions, loops and `this`.
+    
+
+**Mental model:** Prototype chaining is like a family inheritance system. Each generation can have its own properties and methods while accessing abilities from previous generations.
