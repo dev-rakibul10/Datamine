@@ -294,7 +294,7 @@ These are built-in Higher-Order Functions (HOFs) that iterate over an array and 
 - Usually maintains the same number of elements.
     
 
-```
+```js
 const numbers = [1, 2, 3, 4];
 
 const doubled = numbers.map(num => num * 2);
@@ -315,7 +315,7 @@ console.log(doubled); // [2, 4, 6, 8]
 - Can return fewer elements than the original array.
     
 
-```
+```js
 const numbers = [1, 2, 3, 4, 5];
 
 const result = numbers.filter(num => num > 2);
@@ -334,7 +334,7 @@ console.log(result); // [3, 4, 5]
 - Returns one final accumulated value (or another single result).
     
 
-```
+```js
 const numbers = [1, 2, 3, 4];
 
 const total = numbers.reduce((acc, num) => {
